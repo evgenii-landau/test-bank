@@ -50,8 +50,8 @@ class AdminSteps(BaseSteps):
 
     def login_user(self, login_user_request: LoginUserRequest):
         response = ValidateCrudRequester(
-            request_spec=RequestSpecs.unauth_headers(),
             endpoint=Endpoint.LOGIN_USER,
+            request_spec=RequestSpecs.unauth_headers(),
             response_spec=ResponseSpecs.request_ok(),
         ).post(login_user_request)
         return response
